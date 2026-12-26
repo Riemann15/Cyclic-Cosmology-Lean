@@ -1,0 +1,8 @@
+# Preserve the exact bytes of the uploaded, locally checked Lean source files.
+*.lean -text
+lean-toolchain -text
+*.py text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
