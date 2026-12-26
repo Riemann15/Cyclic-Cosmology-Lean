@@ -1,0 +1,8 @@
+Excerpt from the author's supplied Windows terminal transcript. Local paths and linter warnings omitted. Historical record; not an independent rerun.
+
+'CyclicNECPeriod.strictArcComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicNECPeriod.necArcTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicNECPeriod.reverseArc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicNECPeriod.necPeriodLowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicNECPeriod.necPeriodicProfile' depends on axioms: [propext, Classical.choice, Quot.sound]
+STAGE_6A_PASSED
