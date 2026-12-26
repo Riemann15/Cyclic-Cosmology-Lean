@@ -1,0 +1,40 @@
+name: Lean verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Elan (Lean version selected by lean-toolchain)
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Validate exact Lean sources and audit parser
+        run: |
+          python3 scripts/verify.py --static-only
+          python3 scripts/test_verify.py
+      - name: Fetch Mathlib cache at the locked revision
+        run: lake exe cache get
+      - name: Check independent Lean files and axiom reports
+        run: python3 scripts/verify.py
+      - name: Ensure dependency pins did not change
+        run: git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+      - name: Upload verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-verification-report
+          path: verification-output/
+          if-no-files-found: warn
